@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10091f">
+<title>MAIA — Método em quatro movimentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10091f;--paper:#f1ede7;--muted:#b9b1c4;--pink:#c52c70;--orange:#d66c36;--violet:#51428c;--mono:"DM Mono",monospace;--sans:"Manrope",sans-serif}
+*{box-sizing:border-box}html{background:var(--ink);scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);overflow-x:hidden}
+.top{position:fixed;z-index:10;inset:0 0 auto;display:flex;justify-content:space-between;padding:26px 5vw;border-bottom:1px solid #ffffff18;background:#10091f99;backdrop-filter:blur(14px)}
+.brand{font-weight:700;letter-spacing:.32em}.brand small{display:block;color:var(--muted);font:9px var(--mono);letter-spacing:.2em;margin-top:4px}
+.top span,.meta,.step{font:10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#d68b78}
+.intro{min-height:100svh;display:flex;align-items:end;padding:18vh 8vw 9vh;position:relative;background:radial-gradient(ellipse at 74% 42%,#4b245a55,transparent 42%),var(--ink)}
+.intro h1{font-size:clamp(54px,9vw,130px);line-height:.88;letter-spacing:-.075em;font-weight:300;max-width:9ch;margin:28px 0}
+.intro p{color:var(--muted);max-width:390px;line-height:1.8;font-size:14px}
+.track{height:440vh;position:relative}
+.sticky{position:sticky;top:0;height:100svh;min-height:620px;overflow:hidden;display:grid;grid-template-columns:minmax(280px,.9fr) 1.1fr;align-items:center;padding:100px 8vw 60px;background:radial-gradient(ellipse at 75% 52%,#37204766,transparent 44%),var(--ink)}
+.copy{position:relative;z-index:3;max-width:440px}
+.counter{font:11px var(--mono);letter-spacing:.2em;color:#d68b78}
+.copy h2{font-size:clamp(38px,5vw,72px);font-weight:300;line-height:.98;letter-spacing:-.06em;margin:25px 0}
+.copy p{color:var(--muted);font-size:14px;line-height:1.8;max-width:340px}
+.stage-copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(24px);transition:opacity .35s,transform .55s;pointer-events:none}
+.stage-copy.active{opacity:1;transform:translateY(0)}
+.spec{margin-top:38px;padding-top:14px;border-top:1px solid #ffffff2b;font:10px var(--mono);letter-spacing:.12em;color:#aaa0b7}
+.object-wrap{position:relative;height:min(72vh,700px);min-height:440px;display:grid;place-items:center;perspective:1300px}
+.object-glow{position:absolute;width:min(48vw,600px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#c52c7030,transparent 68%);filter:blur(24px)}
+.object{position:relative;width:min(48vw,560px);aspect-ratio:1;transform-style:preserve-3d;filter:drop-shadow(0 45px 65px #0009)}
+.layer{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;transition:filter .3s}
+.layer svg{width:100%;height:100%;overflow:visible}
+.layer path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:24}
+.layer:nth-child(1) path{stroke:#e5b6a5}
+.layer:nth-child(2) path{stroke:#b46b9b}
+.layer:nth-child(3) path{stroke:#7866ad}
+.layer:nth-child(4) path{stroke:#e17a65}
+.layer:nth-child(1){filter:drop-shadow(0 0 16px #e5b6a533)}
+.layer:nth-child(2){filter:drop-shadow(0 0 16px #b46b9b33)}
+.layer:nth-child(3){filter:drop-shadow(0 0 16px #7866ad33)}
+.layer:nth-child(4){filter:drop-shadow(0 0 16px #e17a6533)}
+.side-note{position:absolute;right:5vw;bottom:8vh;font:9px var(--mono);letter-spacing:.18em;color:#84798f;writing-mode:vertical-rl}
+.progress{position:fixed;z-index:12;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--violet),var(--pink),var(--orange))}
+.end{min-height:85vh;display:flex;align-items:center;padding:12vh 8vw;background:linear-gradient(135deg,#10091f,#211137)}
+.end h2{font-size:clamp(44px,7vw,96px);font-weight:300;line-height:.94;letter-spacing:-.07em;max-width:10ch;margin:20px 0}
+.end p{color:var(--muted);max-width:390px;line-height:1.8}
+@media(max-width:760px){.top{padding:20px 6vw}.top span{display:none}.intro{padding:22vh 7vw 8vh}.sticky{grid-template-columns:1fr;padding:100px 7vw 30px;align-content:center}.copy{align-self:start}.copy h2{font-size:clamp(34px,10vw,54px);max-width:8ch;margin:15px 0}.copy p{font-size:12px;max-width:290px}.object-wrap{height:42vh;min-height:250px;margin-top:-2vh}.object{width:min(78vw,420px)}.side-note{right:5vw;bottom:4vh}.spec{margin-top:15px}.track{height:400vh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.layer{transition:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="top"><div class="brand">MAIA<small>DESIGN & COMMUNICATION</small></div><span>ESTUDO DE MOVIMENTO / 01—04</span></header>
+<section class="intro"><div><div class="step">DO RUÍDO À PRESENÇA / MÉTODO MAIA</div><h1>Uma ideia.<br>Quatro movimentos.</h1><p>Role a página. A forma se organiza, se abre em camadas e revela o método por trás de uma comunicação que permanece.</p></div></section>
+<section class="track" id="track">
+<div class="sticky" id="sticky">
+<div class="copy">
+ <div class="stage-copy active" data-stage="0"><div class="counter">01 / ESCUTAR</div><h2>Tudo começa com atenção.</h2><p>Antes de criar, entendemos o contexto, as pessoas e o que precisa ser comunicado.</p><div class="spec">ENTRADA: ESCUTA · SAÍDA: DIAGNÓSTICO</div></div>
+ <div class="stage-copy" data-stage="1"><div class="counter">02 / POSICIONAR</div><h2>Dar direção ao que importa.</h2><p>Definimos a percepção que a marca precisa construir e a mensagem que deve permanecer.</p><div class="spec">ENTRADA: DIAGNÓSTICO · SAÍDA: DIREÇÃO</div></div>
+ <div class="stage-copy" data-stage="2"><div class="counter">03 / DAR FORMA</div><h2>Transformar estratégia em expressão.</h2><p>Design, linguagem e conteúdo passam a trabalhar como partes de uma mesma ideia.</p><div class="spec">ENTRADA: DIREÇÃO · SAÍDA: SISTEMA VISUAL</div></div>
+ <div class="stage-copy" data-stage="3"><div class="counter">04 / SUSTENTAR</div><h2>Consistência cria presença.</h2><p>A comunicação se mantém coerente em cada ponto de contato, ao longo do tempo.</p><div class="spec">ENTRADA: SISTEMA · SAÍDA: PRESENÇA</div></div>
+</div>
+<div class="object-wrap"><div class="object-glow"></div><div class="object" id="object">
+ <div class="layer"><svg viewBox="0 0 600 600"><path d="M115 410 C155 340 180 205 245 170 C290 145 310 260 350 330 C385 390 420 410 485 180"/></svg></div>
+ <div class="layer"><svg viewBox="0 0 600 600"><path d="M115 410 C155 340 180 205 245 170 C290 145 310 260 350 330 C385 390 420 410 485 180"/></svg></div>
+ <div class="layer"><svg viewBox="0 0 600 600"><path d="M115 410 C155 340 180 205 245 170 C290 145 310 260 350 330 C385 390 420 410 485 180"/></svg></div>
+ <div class="layer"><svg viewBox="0 0 600 600"><path d="M115 410 C155 340 180 205 245 170 C290 145 310 260 350 330 C385 390 420 410 485 180"/></svg></div>
+</div></div>
+<div class="side-note">SCROLL TO TRANSFORM — MAIA METHOD</div>
+</div></section>
+<section class="end"><div><div class="step">DO RUÍDO À PRESENÇA</div><h2>O valor merece ser percebido.</h2><p>Quatro movimentos. Uma comunicação com intenção, clareza e continuidade.</p></div></section>
+<script>
+(()=>{const track=document.getElementById('track'),obj=document.getElementById('object'),layers=[...document.querySelectorAll('.layer')],copies=[...document.querySelectorAll('.stage-copy')],bar=document.getElementById('progress');let raf=0;
+function render(){raf=0;const r=track.getBoundingClientRect(),travel=track.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/travel));bar.style.width=(p*100)+'%';
+const stage=Math.min(3,Math.floor(p*4));copies.forEach((el,i)=>el.classList.toggle('active',i===stage));
+const open=Math.max(0,Math.min(1,(p-.12)/.62));const close=Math.max(0,Math.min(1,(p-.82)/.18));const spread=open*(1-close);
+layers.forEach((el,i)=>{const offsets=[-1.5,-.5,.5,1.5],rot=[-5,-2,2,5];const y=offsets[i]*spread*76;const z=(i-1.5)*spread*48;const rx=rot[i]*spread;el.style.transform='translate3d(0,'+y+'px,'+z+'px) rotateZ('+rx+'deg)';el.style.opacity=1-spread*.08;});
+obj.style.transform='rotateY('+(p*8-4)+'deg) rotateX('+(Math.sin(p*Math.PI)*3)+'deg) scale('+(1+spread*.035)+')';
+}
+function onScroll(){if(!raf)raf=requestAnimationFrame(render)}window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);render();
+})();
+</script>
+</body></html>
