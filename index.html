@@ -72,6 +72,13 @@ h1{font-size:clamp(52px,9.5vw,142px);line-height:.91;letter-spacing:-.075em;font
 }
 @media(max-width:760px){header{padding:18px 6vw}.brand{font-size:17px}nav{gap:14px}nav a{font-size:8px}.intro{padding:120px 7vw 90px}.story-stage{display:flex;align-items:flex-end;padding:0 7vw 13vh}.visual{inset:0}.visual:after{background:linear-gradient(0deg,var(--ink),rgba(16,9,31,.18) 70%),linear-gradient(90deg,rgba(16,9,31,.25),transparent)}.story-copy{max-width:100%}.story-copy h2{font-size:clamp(48px,13vw,76px)}.story-copy p{font-size:13px;max-width:34ch}.prism{width:70vw;right:10%;top:10%}.ribbon{width:85%;right:0;top:20%}.method{grid-template-columns:1fr 1fr;row-gap:25px}.method article:nth-child(2){border-right:0}.offer-grid{grid-template-columns:1fr}.offer article{min-height:0}.about{grid-template-columns:1fr;gap:50px;padding-block:90px}.about-mark{font-size:46vw}.details,.offer{padding:90px 7vw}.statement{padding:120px 7vw;min-height:70vh}footer{gap:15px;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* MAIA — ambient ASCII field */
+#ascii-field{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:.3;mix-blend-mode:screen;mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 88%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 88%,transparent 100%)}
+header,main,footer{position:relative;z-index:3}
+@media(max-width:760px){#ascii-field{opacity:.2}}
+@media(prefers-reduced-motion:reduce){#ascii-field{display:none}}
+
 </style>
 </head>
 <body>
@@ -113,6 +120,37 @@ if(idx!==active){active=idx;stage.dataset.scene=String(idx+1);copy.style.opacity
 const intro=document.querySelector('.intro-copy');if(intro){const q=clamp(y/Math.max(1,innerHeight));intro.style.transform='translate3d(0,'+(-q*55)+'px,0) scale('+(1-q*.04)+')';intro.style.opacity=String(1-q*.7);}
 }
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(update)},{passive:true});addEventListener('resize',update);update();
+})();
+</script>
+
+<script>
+/* Subtle responsive ASCII atmosphere: pointer + scroll driven */
+(()=> {
+ const canvas=document.createElement('canvas');canvas.id='ascii-field';canvas.setAttribute('aria-hidden','true');document.body.prepend(canvas);
+ const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
+ let w=0,h=0,dpr=1,cols=0,rows=0,pointer={x:-9999,y:-9999},scroll=0,raf=0,last=0,t=0;
+ const glyphs=' .·:;+=×xX';
+ function resize(){dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);cols=Math.ceil(w/(w<700?17:14));rows=Math.ceil(h/(w<700?22:19));}
+ function move(e){pointer.x=e.clientX;pointer.y=e.clientY;}
+ addEventListener('pointermove',move,{passive:true});addEventListener('pointerleave',()=>{pointer.x=-9999;pointer.y=-9999},{passive:true});
+ addEventListener('scroll',()=>{scroll=scrollY},{passive:true});addEventListener('resize',resize,{passive:true});resize();
+ function draw(now){raf=0;if(now-last<32){raf=requestAnimationFrame(draw);return;}last=now;t=now*.00022;ctx.clearRect(0,0,w,h);ctx.font=(w<700? '10px':'11px')+' "DM Mono",monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+ const stepX=w/cols,stepY=h/rows,px=pointer.x,py=pointer.y,scrollWave=scroll*.001;
+ for(let y=0;y<rows;y++){for(let x=0;x<cols;x++){
+  const cx=x*stepX+stepX*.5,cy=y*stepY+stepY*.5;
+  const wave=Math.sin(x*.19+t*8+scrollWave)*.5+Math.cos(y*.23-t*5)*.35+Math.sin((x+y)*.08+t*3)*.25;
+  const dx=cx-px,dy=cy-py,dist=Math.sqrt(dx*dx+dy*dy),influence=Math.max(0,1-dist/190);
+  const ridge=Math.max(0,Math.sin((x*.17+y*.11)-t*7+wave*2));
+  const alpha=Math.min(.42,Math.max(0,(.045+ridge*.11+Math.abs(wave)*.055+influence*.22)));
+  if(alpha<.055)continue;
+  const index=Math.min(glyphs.length-1,Math.floor((ridge+influence*.7)*glyphs.length)%glyphs.length);
+  ctx.fillStyle='rgba('+(influence>.18?'221,139,166':'174,151,211')+','+alpha+')';
+  ctx.fillText(glyphs[index],cx+Math.sin(y*.2+t*4)*influence*9,cy+Math.cos(x*.14+t*4)*influence*7);
+ }}
+ raf=requestAnimationFrame(draw);
+ }
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)raf=requestAnimationFrame(draw);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;}else if(!raf)raf=requestAnimationFrame(draw);});
 })();
 </script>
 </body></html>
